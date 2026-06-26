@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Pro - Fixed Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="main-menu" class="screen active">
+        <header class="navbar">VIBE PREMIUM</header>
+        <div class="hero-section">
+            <h1 class="welcome-text">Select Your Vibe</h1>
+            <div class="playlist-grid" id="playlist-container"></div>
+        </div>
+    </div>
+
+    <div id="player-screen" class="screen">
+        <div class="japan-night-canvas">
+            <div class="ambient-glow"></div>
+            <div class="moon-container">
+                <div class="real-moon">
+                    <div class="crater cr-1"></div>
+                    <div class="crater cr-2"></div>
+                </div>
+            </div>
+            <div class="tree-silhouette">
+                <div class="main-trunk"></div>
+                <div class="sakura-glow"></div>
+            </div>
+        </div>
+        
+        <div id="petal-rain"></div>
+
+        <nav class="player-nav">
+            <button class="icon-btn" onclick="exitPlayer()">✕</button>
+            <div class="now-playing">NOW PLAYING</div>
+            <button class="icon-btn">⋮</button>
+        </nav>
+        
+        <div id="lyrics-viewport">
+            <p id="lyrics-text" class="lyric-line"></p>
+        </div>
+
+        <div class="player-footer">
+            <div class="track-meta">
+                <div class="meta-info">
+                    <span id="display-title" class="t-name"></span>
+                    <span id="display-artist" class="a-name"></span>
+                </div>
+            </div>
+
+            <div class="playback-container">
+                <div class="time-labels">
+                    <span id="current-time">0:00</span>
+                    <span id="duration-time">0:00</span>
+                </div>
+                <div class="progress-wrapper">
+                    <input type="range" id="seekbar" value="0" min="0" step="0.1">
+                    <div class="progress-fill" id="fill"></div>
+                </div>
+            </div>
+
+            <div class="main-controls">
+                <button class="nav-btn" onclick="prevTrack()">⏮</button>
+                <button id="play-btn" class="play-circle" onclick="togglePlayback()">⏸</button>
+                <button class="nav-btn" onclick="nextTrack()">⏭</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

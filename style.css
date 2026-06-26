@@ -1,0 +1,42 @@
+:root { --sakura: #ffb7c5; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { background: #0a0a0b; font-family: 'Montserrat', sans-serif; color: white; overflow: hidden; height: 100vh; }
+
+.screen { position: fixed; inset: 0; display: none; flex-direction: column; opacity: 0; transition: opacity 0.4s ease; z-index: 1; }
+.screen.active { display: flex; opacity: 1; z-index: 10; }
+
+.navbar { padding: 20px; font-weight: bold; letter-spacing: 2px; font-size: 0.8rem; opacity: 0.7; }
+.hero-section { padding: 0 20px; flex: 1; overflow-y: auto; }
+.welcome-text { font-size: 1.8rem; font-weight: bold; margin-bottom: 25px; }
+.playlist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding-bottom: 40px; }
+.song-card { background: #181818; padding: 20px; border-radius: 12px; cursor: pointer; transition: 0.3s; border: 1px solid transparent; }
+.song-card:hover { background: #282828; border-color: #fff; transform: translateY(-3px); }
+
+/* Background */
+.japan-night-canvas { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, #0f0f1a, #000); }
+.real-moon { position: absolute; top: 60px; right: 40px; width: 80px; height: 80px; background: #fff58f; border-radius: 50%; box-shadow: 0 0 40px rgba(255, 245, 143, 0.3); }
+.crater { position: absolute; background: rgba(0,0,0,0.08); border-radius: 50%; }
+.cr-1 { width: 16px; height: 16px; top: 20%; left: 25%; }
+.cr-2 { width: 10px; height: 10px; bottom: 30%; right: 20%; }
+
+.tree-silhouette { position: absolute; bottom: 0; left: -20px; width: 300px; height: 400px; pointer-events: none; }
+.main-trunk { position: absolute; bottom: 0; left: 80px; width: 25px; height: 140px; background: #050505; }
+.sakura-glow { position: absolute; bottom: 120px; left: -80px; width: 400px; height: 350px; background: radial-gradient(circle, var(--sakura), transparent 70%); filter: blur(50px); opacity: 0.4; }
+
+/* Lyrics */
+#lyrics-viewport { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; z-index: 5; }
+.lyric-line { font-size: 1.8rem; font-weight: bold; text-align: center; line-height: 1.4; min-height: 3em; display: flex; align-items: center; }
+.active-lyric { animation: lyricAnim 0.5s ease-out forwards; }
+@keyframes lyricAnim { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Controls */
+.player-footer { padding: 20px 30px 40px; z-index: 15; }
+.progress-wrapper { position: relative; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin: 10px 0; }
+#seekbar { position: absolute; width: 100%; top: 0; left: 0; height: 100%; opacity: 0; cursor: pointer; z-index: 20; }
+.progress-fill { position: absolute; height: 100%; background: #fff; border-radius: 2px; width: 0%; pointer-events: none; }
+.main-controls { display: flex; justify-content: center; align-items: center; gap: 40px; margin-top: 20px; }
+.play-circle { width: 60px; height: 60px; border-radius: 50%; border: none; background: #fff; color: #000; font-size: 1.2rem; cursor: pointer; }
+.nav-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+.petal { position: absolute; background: var(--sakura); border-radius: 50% 0 50% 50%; opacity: 0.5; animation: fall linear forwards; pointer-events: none; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
